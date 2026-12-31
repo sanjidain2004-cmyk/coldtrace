@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ColdTrace</title>
+<style>
+body{font-family:sans-serif;max-width:800px;margin:30px auto;padding:0 16px}
+.bar{background:#2563eb;color:#fff;margin:4px 0;padding:4px;white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #ccc;padding:6px;text-align:left}
+</style>
+<h1>ColdTrace Dashboard</h1>
+<h2>Monthly Storage Cost</h2><div id="chart"></div>
+<h2>Safe to Delete</h2><table id="list"></table>
+<script>
+fetch('/monthly-cost').then(r=>r.json()).then(d=>{
+  const max=Math.max(...d.map(x=>x.total_cost));
+  chart.innerHTML=d.map(x=>`<div>${x.month.slice(0,7)}
+    <div class="bar" style="width:${x.total_cost/max*90}%">$${x.total_cost}</div></div>`).join('');
+});
+fetch('/safe-to-delete').then(r=>r.json()).then(d=>{
+  list.innerHTML='<tr><th>File<th>Type<th>GB<th>Score<th>Saving/month</tr>'+
+    d.map(x=>`<tr><td>${x.name}<td>${x.kind}<td>${x.size_gb}<td>${x.score}<td>$${x.monthly_saving}</tr>`).join('');
+});
+</script>

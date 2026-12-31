@@ -1,0 +1,14 @@
+services:
+  api:
+    image: python:3.13-slim
+    working_dir: /app
+    volumes:
+      - ./api:/app
+    command: sh -c "pip install fastapi uvicorn 'psycopg[binary]' && uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - db
+  db:
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql

@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: coldtrace
+      POSTGRES_PASSWORD: devpassword
+      POSTGRES_DB: coldtrace
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+  adminer:
+    image: adminer
+    ports:
+      - "127.0.0.1:8081:8080"
+  storage:
+    image: chrislusf/seaweedfs
+    command: server -s3 -dir=/data
+    ports:
+      - "127.0.0.1:8333:8333"
+    volumes:
+      - storagedata:/data
+volumes:
+  dbdata:
+  storagedata:
